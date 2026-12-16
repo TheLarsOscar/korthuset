@@ -30,6 +30,11 @@
       var t = new Date(v); if (isNaN(t)) return String(v);
       return t.getDate() + ' ' + MAN[t.getMonth()] + ' ' + p2(t.getHours()) + '.' + p2(t.getMinutes());
     }
+    if (fmt === 'start' || fmt === 'slut') {
+      var kl = String(v).match(/\d{1,2}[.:]\d{2}/g); if (!kl) return '';
+      var k = fmt === 'start' ? kl[0] : kl[1]; if (!k) return '';
+      var q = k.split(/[.:]/); return p2(+q[0]) + ':' + q[1];
+    }
     if (fmt === 'etikett') { var e = sek && sek.etiketter && sek.etiketter[falt]; return (e && e[v]) || String(v); }
     if (Array.isArray(v)) return v.map(function (z) { return typeof z === 'object' ? (z.namn || z.text || '') : z; }).filter(Boolean).join(', ');
     if (typeof v === 'object') return v.namn || v.text || '';
@@ -159,7 +164,7 @@
     if (sek.lista) { var l = varde(x, sek.lista); if (Array.isArray(l) && l.length) { var ul = el('ul'); l.forEach(function (z) { ul.appendChild(el('li', null, typeof z === 'string' ? z : (z.text || z.namn || ''))); }); k.appendChild(ul); } }
     if (sek.knappar && sek.knappar.length) {
       var rad = el('div', 'knappar');
-      sek.knappar.forEach(function (kn, i) {
+      sek.knappar.filter(function (kn) { return !kn.visas || kn.visas.every(function (f) { return passar(x, f); }); }).forEach(function (kn, i) {
         var b = el('button', i === 0 ? 'forsta' : null, kn.text); b.type = 'button';
         b.addEventListener('click', function () { utfor(sek, x, kn, k, rad); });
         rad.appendChild(b);
