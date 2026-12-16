@@ -241,6 +241,12 @@
     this.textContent = skapaLage ? 'Har du redan ett lösenord? Logga in' : 'Första gången? Skapa lösenord';
     $('inlogg-medd').textContent = skapaLage ? 'Minst åtta tecken. Du får ett mejl att bekräfta med.' : '';
   });
+  $('visa-losen').addEventListener('click', function () {
+    var f = $('losen'), syns = f.type === 'text';
+    f.type = syns ? 'password' : 'text';
+    this.textContent = syns ? 'Visa' : 'Dölj';
+    f.focus();
+  });
   $('inlogg-form').addEventListener('submit', function (e) {
     e.preventDefault();
     var ep = $('epost').value.trim().toLowerCase(), pw = $('losen').value, m = $('inlogg-medd'), b = $('inlogg-knapp');

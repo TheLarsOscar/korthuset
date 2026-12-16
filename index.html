@@ -25,7 +25,10 @@
     <label for="epost">E-post</label>
     <input id="epost" name="username" type="email" autocomplete="username" inputmode="email" autocapitalize="none" required>
     <label for="losen">Lösenord</label>
-    <input id="losen" name="password" type="password" autocomplete="current-password" required minlength="8">
+    <div class="losenrad">
+      <input id="losen" name="password" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" required minlength="8">
+      <button type="button" class="lank visa" id="visa-losen">Visa</button>
+    </div>
     <button type="submit" id="inlogg-knapp">Logga in</button>
     <p class="meddelande" id="inlogg-medd" role="status"></p>
     <button type="button" class="lank" id="vaxla">Första gången? Skapa lösenord</button>
