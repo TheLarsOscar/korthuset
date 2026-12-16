@@ -64,3 +64,4 @@ button{font:inherit;color:inherit}
 .losenrad{display:flex;gap:8px;align-items:center}
 .losenrad input{flex:1;min-width:0}
 .losenrad .visa{flex:none;padding:0 4px;margin:0}
+.lankrad{display:inline-block;margin:6px 0 2px;font-size:15px;color:inherit;text-decoration:underline;text-underline-offset:3px}

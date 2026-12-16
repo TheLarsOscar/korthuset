@@ -161,6 +161,7 @@
       p.addEventListener('click', function () { p.classList.toggle('stangd'); });
       k.appendChild(p);
     });
+    if (sek.lanktext && lank && /^https:\/\//.test(lank)) { var la = el('a', 'lankrad', sek.lanktext); la.href = lank; la.target = '_blank'; la.rel = 'noopener'; k.appendChild(la); }
     if (sek.lista) { var l = varde(x, sek.lista); if (Array.isArray(l) && l.length) { var ul = el('ul'); l.forEach(function (z) { ul.appendChild(el('li', null, typeof z === 'string' ? z : (z.text || z.namn || ''))); }); k.appendChild(ul); } }
     if (sek.knappar && sek.knappar.length) {
       var rad = el('div', 'knappar');
