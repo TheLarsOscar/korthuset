@@ -1,4 +1,4 @@
-var VERSION = 'v4';
+var VERSION = 'v5';
 var SKAL = ['./', 'index.html', 'app.css', 'app.js', 'manifest.webmanifest', 'apple-touch-icon.png', 'ikon-192.png', 'ikon-512.png'];
 
 self.addEventListener('install', function (e) {

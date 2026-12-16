@@ -157,7 +157,7 @@
     (sek.rader || []).forEach(function (m) { var t = fyll(m, x, sek).replace(/^[\s,·]+|[\s,·]+$/g, ''); if (t) k.appendChild(el('p', 'rad', t)); });
     (sek.text || []).forEach(function (m) {
       var t = fyll(m, x, sek); if (!t) return;
-      var p = el('p', 'text stangd', t.replace(/\*\*/g, '').replace(/⟦|⟧/g, ''));
+      var p = el('p', sek.oppen ? 'text' : 'text stangd', t.replace(/\*\*/g, '').replace(/⟦|⟧/g, ''));
       p.addEventListener('click', function () { p.classList.toggle('stangd'); });
       k.appendChild(p);
     });
