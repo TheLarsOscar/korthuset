@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Korthuset</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#111111">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Korthuset">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="laddar" class="laddar" aria-live="polite">Laddar …</div>
+
+<main id="inlogg" class="inlogg" hidden>
+  <svg class="spader" viewBox="40 36 100 115" aria-hidden="true"><path d="M90 36 C90 36 40 78 40 104 C40 125 62 134 79 122 C77 136 70 146 60 151 L120 151 C110 146 103 136 101 122 C118 134 140 125 140 104 C140 78 90 36 90 36 Z"/></svg>
+  <h1>Korthuset</h1>
+  <form id="inlogg-form" autocomplete="on">
+    <label for="epost">E-post</label>
+    <input id="epost" name="username" type="email" autocomplete="username" inputmode="email" autocapitalize="none" required>
+    <label for="losen">Lösenord</label>
+    <input id="losen" name="password" type="password" autocomplete="current-password" required minlength="8">
+    <button type="submit" id="inlogg-knapp">Logga in</button>
+    <p class="meddelande" id="inlogg-medd" role="status"></p>
+    <button type="button" class="lank" id="vaxla">Första gången? Skapa lösenord</button>
+  </form>
+</main>
+
+<div id="app" class="app" hidden>
+  <header class="topp">
+    <h1 id="rubrik">Korthuset</h1>
+    <button type="button" class="ikonknapp" id="uppdatera" aria-label="Hämta på nytt">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </header>
+  <p class="status" id="status" role="status"></p>
+  <section id="innehall" class="innehall"></section>
+  <nav class="flikar" id="flikar" aria-label="Flikar"></nav>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

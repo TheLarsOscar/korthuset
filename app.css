@@ -1,0 +1,63 @@
+:root{
+  --bg:#f4f1ea; --kort:#fffdf8; --ink:#111; --mjuk:#6b6862; --linje:#e2ddd2; --accent:#111; --varm:#b3261e;
+  --sakert-topp:env(safe-area-inset-top,0px); --sakert-botten:env(safe-area-inset-bottom,0px);
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0e0e0e; --kort:#1a1a1a; --ink:#f1eee7; --mjuk:#9c988f; --linje:#2c2b29; --accent:#f1eee7; --varm:#ff8a80;}
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit}
+[hidden]{display:none!important}
+
+.laddar{padding:calc(var(--sakert-topp) + 40px) 16px;text-align:center;color:var(--mjuk)}
+
+.inlogg{max-width:360px;margin:0 auto;padding:calc(var(--sakert-topp) + 56px) 20px 40px;text-align:center}
+.inlogg .spader{width:56px;height:64px;fill:var(--ink)}
+.inlogg h1{font-size:26px;font-weight:600;margin:12px 0 28px;letter-spacing:.01em}
+.inlogg form{text-align:left}
+.inlogg label{display:block;font-size:13px;color:var(--mjuk);margin:14px 0 6px}
+.inlogg input{width:100%;font-size:17px;padding:12px 14px;border:1px solid var(--linje);border-radius:12px;background:var(--kort);color:var(--ink)}
+.inlogg button[type=submit]{width:100%;margin-top:22px;padding:14px;border:0;border-radius:12px;background:var(--accent);color:var(--bg);font-weight:600;font-size:17px}
+.inlogg .lank{display:block;margin:18px auto 0;background:none;border:0;color:var(--mjuk);text-decoration:underline;font-size:14px}
+.meddelande{min-height:1.4em;color:var(--mjuk);font-size:14px;margin:12px 0 0}
+
+.app{min-height:100vh;padding-bottom:calc(70px + var(--sakert-botten))}
+.topp{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:calc(var(--sakert-topp) + 10px) 16px 10px;background:var(--bg);border-bottom:1px solid var(--linje)}
+.topp h1{font-size:22px;font-weight:600;margin:0}
+.ikonknapp{width:40px;height:40px;border:0;background:none;border-radius:20px;display:grid;place-items:center}
+.ikonknapp svg{width:22px;height:22px}
+.ikonknapp.snurrar svg{animation:snurr 1s linear infinite}
+@keyframes snurr{to{transform:rotate(360deg)}}
+.status{margin:0;padding:6px 16px 0;font-size:12px;color:var(--mjuk);min-height:1.2em}
+.innehall{padding:6px 16px 20px;max-width:720px;margin:0 auto}
+
+.sektion{margin:18px 0 0}
+.sektion>h2{display:flex;align-items:baseline;gap:8px;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--mjuk);margin:0 0 8px}
+.sektion>h2 .antal{font-variant-numeric:tabular-nums;background:var(--ink);color:var(--bg);border-radius:10px;padding:0 7px;font-size:12px;letter-spacing:0}
+.tomt{color:var(--mjuk);font-size:14px;margin:4px 0 0}
+.grupp{font-size:14px;font-weight:600;margin:16px 0 6px}
+
+.kort{background:var(--kort);border:1px solid var(--linje);border-radius:14px;padding:12px 14px;margin:0 0 10px}
+.kort h3{font-size:16px;font-weight:600;margin:0;line-height:1.3}
+.kort .rad{font-size:13px;color:var(--mjuk);margin:3px 0 0}
+.kort .text{font-size:14px;margin:8px 0 0;white-space:pre-wrap}
+.kort .text.stangd{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.kort ul{margin:8px 0 0;padding-left:18px;font-size:14px}
+.kort a{color:inherit}
+.kort .knappar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.kort .knappar button{border:1px solid var(--linje);background:none;border-radius:20px;padding:7px 14px;font-size:14px;min-height:36px}
+.kort .knappar button.forsta{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.kort .knappar button:disabled{opacity:.45}
+.kort.klar{opacity:.4}
+.kort.vald{cursor:pointer}
+
+.flikar{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;background:var(--bg);border-top:1px solid var(--linje);padding:6px 4px calc(6px + var(--sakert-botten))}
+.flikar button{flex:1;border:0;background:none;padding:8px 2px;font-size:12px;color:var(--mjuk);position:relative}
+.flikar button[aria-current=page]{color:var(--ink);font-weight:600}
+.flikar .bricka{position:absolute;top:2px;left:calc(50% + 14px);min-width:18px;height:18px;border-radius:9px;background:var(--varm);color:#fff;font-size:11px;line-height:18px;padding:0 5px;font-weight:600}
+
+.installning{margin:28px 0 0;padding-top:16px;border-top:1px solid var(--linje)}
+.installning button{border:1px solid var(--linje);background:none;border-radius:20px;padding:8px 14px;font-size:14px;margin:0 8px 8px 0}
+.installning p{font-size:13px;color:var(--mjuk)}
