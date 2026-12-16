@@ -4,7 +4,7 @@
   "lang": "sv",
   "start_url": "./",
   "scope": "./",
-  "display": "standalone",
+  "display": "browser",
   "background_color": "#111111",
   "theme_color": "#111111",
   "icons": [

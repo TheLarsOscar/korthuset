@@ -238,35 +238,18 @@
   }
 
   // ---------- Inloggning ----------
-  var skapaLage = false;
   function visaInlogg() { $('laddar').hidden = true; $('app').hidden = true; $('inlogg').hidden = false; }
-  $('vaxla').addEventListener('click', function () {
-    skapaLage = !skapaLage;
-    $('inlogg-knapp').textContent = skapaLage ? 'Skapa lösenord' : 'Logga in';
-    $('losen').autocomplete = skapaLage ? 'new-password' : 'current-password';
-    this.textContent = skapaLage ? 'Har du redan ett lösenord? Logga in' : 'Första gången? Skapa lösenord';
-    $('inlogg-medd').textContent = skapaLage ? 'Minst åtta tecken. Du får ett mejl att bekräfta med.' : '';
-  });
-  $('visa-losen').addEventListener('click', function () {
-    var f = $('losen'), syns = f.type === 'text';
-    f.type = syns ? 'password' : 'text';
-    this.textContent = syns ? 'Visa' : 'Dölj';
-    f.focus();
-  });
   $('inlogg-form').addEventListener('submit', function (e) {
     e.preventDefault();
-    var ep = $('epost').value.trim().toLowerCase(), pw = $('losen').value, m = $('inlogg-medd'), b = $('inlogg-knapp');
+    var ep = $('epost').value.trim().toLowerCase(), m = $('inlogg-medd'), b = $('inlogg-knapp');
     b.disabled = true; m.textContent = '';
-    var p = skapaLage
-      ? sb.auth.signUp({ email: ep, password: pw, options: { emailRedirectTo: location.origin + location.pathname } })
-      : sb.auth.signInWithPassword({ email: ep, password: pw });
-    p.then(function (r) {
+    sb.auth.signInWithOtp({ email: ep, options: { shouldCreateUser: false, emailRedirectTo: location.origin + location.pathname } }).then(function (r) {
       b.disabled = false;
-      if (r.error) { m.textContent = /confirm/i.test(r.error.message) ? 'Bekräfta först med länken i mejlet.' : 'Det gick inte. Kontrollera e-post och lösenord.'; return; }
-      if (skapaLage && !r.data.session) { m.textContent = 'Klart. Öppna länken i mejlet och logga sedan in här.'; $('vaxla').click(); return; }
-      start();
+      if (r.error) { m.textContent = /rate|seconds|limit/i.test(r.error.message) ? 'För många mejl just nu. Vänta en stund och försök igen.' : 'Det gick inte att skicka länken. Kontrollera adressen.'; return; }
+      m.textContent = 'Klart. Öppna mejlet på telefonen och tryck på länken, så är du inne.';
     });
   });
+  sb.auth.onAuthStateChange(function (h) { if (h === 'SIGNED_IN' && !$('inlogg').hidden) start(); });
   function loggaUt() { sb.auth.signOut().then(function () { localStorage.removeItem('kh-data'); localStorage.removeItem('kh-cfg'); cfg = null; data = {}; visaInlogg(); }); }
 
   function start() {

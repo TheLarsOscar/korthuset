@@ -6,8 +6,6 @@
 <title>Korthuset</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#111111">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Korthuset">
 <link rel="manifest" href="manifest.webmanifest">
@@ -24,14 +22,8 @@
   <form id="inlogg-form" autocomplete="on">
     <label for="epost">E-post</label>
     <input id="epost" name="username" type="email" autocomplete="username" inputmode="email" autocapitalize="none" required>
-    <label for="losen">Lösenord</label>
-    <div class="losenrad">
-      <input id="losen" name="password" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" required minlength="8">
-      <button type="button" class="lank visa" id="visa-losen">Visa</button>
-    </div>
-    <button type="submit" id="inlogg-knapp">Logga in</button>
+    <button type="submit" id="inlogg-knapp">Skicka inloggningslänk</button>
     <p class="meddelande" id="inlogg-medd" role="status"></p>
-    <button type="button" class="lank" id="vaxla">Första gången? Skapa lösenord</button>
   </form>
 </main>
 
